@@ -1,0 +1,14 @@
+[
+  {
+    "task": "Extract all AWS EC2 instance IDs from a CloudTrail log file output string",
+    "format": "regex"
+  },
+  {
+    "task": "Create a Python function that validates an AWS S3 bucket name according to AWS naming rules",
+    "format": "python"
+  },
+  {
+    "task": "Generate a JSON policy document that allows read-only access to a specific AWS S3 bucket",
+    "format": "json"
+  }
+]

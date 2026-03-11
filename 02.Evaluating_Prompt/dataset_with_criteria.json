@@ -1,0 +1,17 @@
+[
+  {
+    "task": "Extract all AWS S3 bucket names from a CloudFormation template string",
+    "format": "regex",
+    "solution_criteria": "The regex should correctly match and capture S3 bucket names in standard AWS resource declarations (e.g., 'AWS::S3::Bucket', bucket ARNs like 'arn:aws:s3:::bucket-name'). It should handle hyphens, numbers, and lowercase letters, and avoid false positives."
+  },
+  {
+    "task": "Create a Python function that parses an AWS IAM policy JSON string and returns a list of all allowed actions",
+    "format": "python",
+    "solution_criteria": "The function should accept a JSON policy string, parse it, extract the 'Action' field from statements where 'Effect' is 'Allow', handle both string and list action formats, and return a deduplicated list of actions."
+  },
+  {
+    "task": "Generate a JSON object representing an AWS Lambda function configuration with environment variables, VPC settings, and basic metadata",
+    "format": "json",
+    "solution_criteria": "The JSON should include valid Lambda configuration keys (FunctionName, Runtime, Handler, Role, Environment with Variables, VpcConfig with SubnetIds and SecurityGroupIds), contain realistic AWS ARNs, and be valid JSON that could be used in boto3 API calls."
+  }
+]

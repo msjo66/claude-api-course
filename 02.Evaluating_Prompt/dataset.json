@@ -1,0 +1,11 @@
+[
+  {
+    "task": "Write a regular expression to validate an AWS S3 bucket name. S3 bucket names must be between 3 and 63 characters long, contain only lowercase letters, numbers, hyphens, and periods, and cannot start or end with a hyphen or period."
+  },
+  {
+    "task": "Write a Python function that takes an AWS CloudFormation template as a JSON string and returns a list of all the logical resource IDs defined in the Resources section."
+  },
+  {
+    "task": "Create a JSON object that represents an AWS IAM policy allowing read-only access to a specific S3 bucket named 'my-data-bucket' and all objects within it."
+  }
+]
