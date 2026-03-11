@@ -1,6 +1,6 @@
 # Study를 위해 virtualenv와 uv를 활용해 project folder로 격리 시킨 환경 만드는 방법
 
-0. pyenv, virtualenv는 설치가 되어 있다고 가정
+0. pyenv, virtualenv, uv는 설치가 되어 있다고 가정. poetry를 사용하지 않는 이유는, poetry는 아래 proxy 인증서 문제 해결이 안됨.
 1. ```uv init <project name> && cd <project name>```
 2. ```echo 'export UV_NATIVE_TLS=1' >> ~/.zshrc && source ~/.zshrc```
 3. ```uv venv```
