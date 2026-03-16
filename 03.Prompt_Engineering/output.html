@@ -1,0 +1,238 @@
+
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Prompt Evaluation Report</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                line-height: 1.6;
+                margin: 0;
+                padding: 20px;
+                color: #333;
+            }
+            .header {
+                background-color: #f0f0f0;
+                padding: 20px;
+                border-radius: 5px;
+                margin-bottom: 20px;
+            }
+            .summary-stats {
+                display: flex;
+                justify-content: space-between;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            .stat-box {
+                background-color: #fff;
+                border-radius: 5px;
+                padding: 15px;
+                box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+                flex-basis: 30%;
+                min-width: 200px;
+            }
+            .stat-value {
+                font-size: 24px;
+                font-weight: bold;
+                margin-top: 5px;
+            }
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                margin-top: 20px;
+            }
+            th {
+                background-color: #4a4a4a;
+                color: white;
+                text-align: left;
+                padding: 12px;
+            }
+            td {
+                padding: 10px;
+                border-bottom: 1px solid #ddd;
+                vertical-align: top;
+            }
+            tr:nth-child(even) {
+                background-color: #f9f9f9;
+            }
+            .output-cell {
+                white-space: pre-wrap;
+            }
+            .score {
+                font-weight: bold;
+                padding: 5px 10px;
+                border-radius: 3px;
+                display: inline-block;
+            }
+            .score-high {
+                background-color: #c8e6c9;
+                color: #2e7d32;
+            }
+            .score-medium {
+                background-color: #fff9c4;
+                color: #f57f17;
+            }
+            .score-low {
+                background-color: #ffcdd2;
+                color: #c62828;
+            }
+            .output {
+                overflow: auto;
+                white-space: pre-wrap;
+            }
+
+            .output pre {
+                background-color: #f5f5f5;
+                border: 1px solid #ddd;
+                border-radius: 4px;
+                padding: 10px;
+                margin: 0;
+                font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+                font-size: 14px;
+                line-height: 1.4;
+                color: #333;
+                box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+                overflow-x: auto;
+                white-space: pre-wrap; 
+                word-wrap: break-word; 
+            }
+
+            td {
+                width: 20%;
+            }
+            .score-col {
+                width: 80px;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="header">
+            <h1>Prompt Evaluation Report</h1>
+            <div class="summary-stats">
+                <div class="stat-box">
+                    <div>Total Test Cases</div>
+                    <div class="stat-value">3</div>
+                </div>
+                <div class="stat-box">
+                    <div>Average Score</div>
+                    <div class="stat-value">8.0 / 10</div>
+                </div>
+                <div class="stat-box">
+                    <div>Pass Rate (≥7)</div>
+                    <div class="stat-value">100.0%</div>
+                </div>
+            </div>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Scenario</th>
+                    <th>Prompt Inputs</th>
+                    <th>Solution Criteria</th>
+                    <th>Output</th>
+                    <th>Score</th>
+                    <th>Reasoning</th>
+                </tr>
+            </thead>
+            <tbody>
+    
+            <tr>
+                <td>Testing with a short passage containing highly specialized terminology from a niche subfield to verify the prompt can identify focused, precise topics without over-generalizing or including irrelevant categories</td>
+                <td class="prompt-inputs"><strong>content:</strong> Recent advances in cryo-electron microscopy (cryo-EM) have revolutionized structural biology by enabling atomic-resolution imaging of macromolecular complexes without crystallization. The technique leverages rapid vitrification of aqueous specimens to preserve native conformational states, followed by computational image processing using Fourier shell correlation for resolution assessment and Bayesian inference methods for three-dimensional reconstruction. Notable applications include elucidating the architecture of the spliceosome's catalytic core, mapping conformational heterogeneity in SARS-CoV-2 spike protein trimers, and resolving the nucleosome positioning dynamics during chromatin remodeling. Integration with complementary techniques such as cross-linking mass spectrometry and molecular dynamics simulations has further enhanced mechanistic understanding of transient protein-protein interactions and allosteric regulation pathways.</td>
+                <td class="criteria">• Identifies specialized technical topics (cryo-EM, vitrification, Fourier shell correlation, Bayesian inference) without over-generalizing to broad categories like 'microscopy' or 'biology'<br>• Includes specific biological applications and molecular targets mentioned (spliceosome, SARS-CoV-2 spike protein, nucleosome, chromatin remodeling)<br>• Excludes tangential or implied concepts not explicitly stated in the passage<br>• Returns topics as a clean JSON array of strings</td>
+                <td class="output"><pre>```json
+[
+  "cryo-electron microscopy",
+  "structural biology",
+  "atomic-resolution imaging",
+  "macromolecular complexes",
+  "vitrification",
+  "Fourier shell correlation",
+  "Bayesian inference",
+  "three-dimensional reconstruction",
+  "spliceosome",
+  "SARS-CoV-2 spike protein",
+  "nucleosome positioning",
+  "chromatin remodeling",
+  "cross-linking mass spectrometry",
+  "molecular dynamics simulations",
+  "protein-protein interactions",
+  "allosteric regulation"
+]
+```</pre></td>
+                <td class="score-col"><span class="score score-medium">7</span></td>
+                <td class="reasoning">The solution meets all mandatory requirements: it is a valid JSON array of strings containing topics, with clean formatting and no commentary. It demonstrates strong adherence to the secondary criteria by identifying specialized technical topics and specific biological applications without over-generalizing. However, it has notable gaps in comprehensiveness. The passage explicitly mentions 'crystallization' (as a technique being avoided), 'conformational heterogeneity' (as a notable application), and 'image processing'/'resolution assessment' (as key methodological steps). These omissions represent incomplete extraction of explicitly stated topics, which impacts the solution's thoroughness despite meeting the core requirements.</td>
+            </tr>
+        
+            <tr>
+                <td>Testing with dense academic text containing implicit and explicit topics, including edge cases like acronyms, jargon, and proper nouns, to ensure the extraction captures both obvious and subtle subject matter</td>
+                <td class="prompt-inputs"><strong>content:</strong> Recent advances in CRISPR-Cas9 gene editing have revolutionized therapeutic applications, particularly in treating hemophilia and sickle cell disease through ex vivo modification of patient-derived hematopoietic stem cells. The mechanism relies on precise double-strand break induction at target loci, followed by homology-directed repair (HDR) pathways. However, off-target effects remain a critical limitation, with whole-genome sequencing studies revealing unintended mutations in 5-15% of edited clones. Epigenetic modifications, including histone acetylation and DNA methylation patterns, further complicate long-term phenotypic stability. Additionally, immunogenicity concerns have emerged regarding the bacterial Cas9 protein itself, necessitating investigation into alternative nucleases such as Cpf1 and base editors. Regulatory frameworks from the FDA and EMA continue to evolve, balancing innovation with safety protocols for clinical translation.</td>
+                <td class="criteria">• Extracts both explicit topics (CRISPR-Cas9, gene editing, hemophilia, sickle cell disease) and implicit ones (off-target effects, epigenetics, immunogenicity, regulatory challenges)<br>• Captures technical jargon and acronyms as topics (HDR, FDA, EMA, Cpf1, DNA methylation)<br>• Returns results as a valid JSON array of strings with no duplicate entries</td>
+                <td class="output"><pre>```json
+[
+  "CRISPR-Cas9 gene editing",
+  "Hemophilia treatment",
+  "Sickle cell disease treatment",
+  "Ex vivo modification",
+  "Hematopoietic stem cells",
+  "Double-strand break induction",
+  "Homology-directed repair (HDR)",
+  "Off-target effects",
+  "Whole-genome sequencing",
+  "Epigenetic modifications",
+  "Histone acetylation",
+  "DNA methylation",
+  "Phenotypic stability",
+  "Immunogenicity",
+  "Cas9 protein",
+  "Alternative nucleases",
+  "Cpf1",
+  "Base editors",
+  "FDA regulatory frameworks",
+  "EMA regulatory frameworks",
+  "Clinical translation"
+]
+```</pre></td>
+                <td class="score-col"><span class="score score-high">9</span></td>
+                <td class="reasoning">The solution fully satisfies all mandatory requirements: it is a valid JSON array of strings containing topics from the article with no extra commentary. It meets the secondary criteria by extracting explicit topics (gene editing, disease treatments), implicit topics (off-target effects, epigenetics, regulatory challenges), and technical terminology (HDR, Cpf1, DNA methylation). The extraction is thorough and accurate. The only minor issues are stylistic choices in phrasing that don't materially impact the quality of topic extraction. No duplicates are present.</td>
+            </tr>
+        
+            <tr>
+                <td>Testing with interdisciplinary content containing overlapping topics from multiple fields (e.g., a neuroscience paper discussing psychology, biology, and chemistry) to verify accurate topic extraction and disambiguation</td>
+                <td class="prompt-inputs"><strong>content:</strong> Recent advances in cognitive neuroscience have elucidated the molecular mechanisms underlying synaptic plasticity through investigations of NMDA receptor signaling and calcium influx dynamics. These findings integrate principles from neurobiology, examining how dopamine modulates reward-processing circuits, while simultaneously drawing on biochemical analyses of protein phosphorylation cascades and neurotransmitter synthesis pathways. Furthermore, psychological theories of learning and memory consolidation have been enriched by neuroimaging studies revealing hippocampal activation patterns during encoding, and by computational modeling approaches that simulate neural network behavior. The interdisciplinary approach also incorporates evolutionary perspectives on brain development and considers how genetic polymorphisms influence neurotransmitter availability and behavioral phenotypes.</td>
+                <td class="criteria">• Extracts all major topics spanning neuroscience, psychology, biology, and chemistry domains without omission<br>• Disambiguates overlapping concepts (e.g., distinguishes between 'synaptic plasticity' as a mechanism and 'learning' as a psychological construct)<br>• Returns results as a JSON array of strings with appropriate topic granularity</td>
+                <td class="output"><pre>```json
+[
+  "cognitive neuroscience",
+  "synaptic plasticity",
+  "NMDA receptor signaling",
+  "calcium influx dynamics",
+  "neurobiology",
+  "dopamine",
+  "reward-processing circuits",
+  "protein phosphorylation cascades",
+  "neurotransmitter synthesis pathways",
+  "learning and memory consolidation",
+  "neuroimaging",
+  "hippocampal activation",
+  "encoding",
+  "computational modeling",
+  "neural network behavior",
+  "brain development",
+  "genetic polymorphisms",
+  "neurotransmitter availability",
+  "behavioral phenotypes"
+]
+```</pre></td>
+                <td class="score-col"><span class="score score-high">8</span></td>
+                <td class="reasoning">The solution meets all mandatory requirements: it is a valid JSON array of strings containing topics without commentary. It demonstrates strong performance on secondary criteria by extracting topics across neuroscience, psychology, biology, and chemistry domains with appropriate granularity and good disambiguation of overlapping concepts. However, there is one notable omission: 'evolutionary perspectives' is explicitly mentioned in the passage but not extracted as a topic. The phrase 'evolutionary perspectives on brain development' contains two distinct concepts, and while 'brain development' is captured, the evolutionary dimension is lost. This represents a minor but clear deficiency in comprehensiveness against the criterion of 'without omission.'</td>
+            </tr>
+        
+            </tbody>
+        </table>
+    </body>
+    </html>
+    

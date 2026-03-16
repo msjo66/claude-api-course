@@ -1,0 +1,49 @@
+[
+  {
+    "prompt_inputs": {
+      "height": "178",
+      "weight": "72",
+      "goal": "muscle building and endurance",
+      "restrictions": "vegan, gluten-free, tree nut allergy"
+    },
+    "solution_criteria": [
+      "All meals are vegan, gluten-free, and contain no tree nuts",
+      "Plan includes adequate protein sources suitable for muscle building",
+      "Meals are compact and organized for a single day with breakfast, lunch, dinner, and snacks"
+    ],
+    "task_description": "Write a compact, concise 1 day meal plan for a single athlete",
+    "scenario": "Testing with an athlete having multiple dietary restrictions (vegan, gluten-free, or allergy-conscious) to verify the plan accommodates special nutritional needs"
+  },
+  {
+    "prompt_inputs": {
+      "height": "178 cm",
+      "weight": "68 kg",
+      "goal": "Marathon training with high carbohydrate intake timed around a 2-hour morning run",
+      "restrictions": "Vegetarian, no dairy"
+    },
+    "solution_criteria": [
+      "Meal plan covers one full day with breakfast, lunch, dinner, and pre/post-run snacks",
+      "Carbohydrate-focused macronutrient distribution appropriate for marathon training",
+      "Pre-run fuel consumed 1-2 hours before training and post-run recovery meal within 30-60 minutes",
+      "All meals respect vegetarian and dairy-free restrictions"
+    ],
+    "task_description": "Write a compact, concise 1 day meal plan for a single athlete",
+    "scenario": "Testing with a specific sport athlete (e.g., marathon runner) requiring high carbohydrate intake and timing around training sessions"
+  },
+  {
+    "prompt_inputs": {
+      "height": "180 cm",
+      "weight": "85 kg",
+      "goal": "Maximize strength and muscle recovery for weightlifting competition preparation",
+      "restrictions": "None"
+    },
+    "solution_criteria": [
+      "Meal plan covers all meals for one full day with specific times and foods",
+      "Protein distributed across at least 4 meals with minimum 30g per meal for optimal muscle synthesis",
+      "Includes post-workout nutrition timing within 1-2 hours of training",
+      "Compact format with concise descriptions (no excessive detail)"
+    ],
+    "task_description": "Write a compact, concise 1 day meal plan for a single athlete",
+    "scenario": "Testing with a strength/power sport athlete (e.g., weightlifter) emphasizing high protein distribution across meals and recovery nutrition timing"
+  }
+]

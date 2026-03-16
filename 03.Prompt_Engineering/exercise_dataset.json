@@ -1,0 +1,39 @@
+[
+  {
+    "prompt_inputs": {
+      "content": "Recent advances in cognitive neuroscience have elucidated the molecular mechanisms underlying synaptic plasticity through investigations of NMDA receptor signaling and calcium influx dynamics. These findings integrate principles from neurobiology, examining how dopamine modulates reward-processing circuits, while simultaneously drawing on biochemical analyses of protein phosphorylation cascades and neurotransmitter synthesis pathways. Furthermore, psychological theories of learning and memory consolidation have been enriched by neuroimaging studies revealing hippocampal activation patterns during encoding, and by computational modeling approaches that simulate neural network behavior. The interdisciplinary approach also incorporates evolutionary perspectives on brain development and considers how genetic polymorphisms influence neurotransmitter availability and behavioral phenotypes."
+    },
+    "solution_criteria": [
+      "Extracts all major topics spanning neuroscience, psychology, biology, and chemistry domains without omission",
+      "Disambiguates overlapping concepts (e.g., distinguishes between 'synaptic plasticity' as a mechanism and 'learning' as a psychological construct)",
+      "Returns results as a JSON array of strings with appropriate topic granularity"
+    ],
+    "task_description": "Extract topics out of a passage of text from a scholarly article into a JSON array of strings",
+    "scenario": "Testing with interdisciplinary content containing overlapping topics from multiple fields (e.g., a neuroscience paper discussing psychology, biology, and chemistry) to verify accurate topic extraction and disambiguation"
+  },
+  {
+    "prompt_inputs": {
+      "content": "Recent advances in CRISPR-Cas9 gene editing have revolutionized therapeutic applications, particularly in treating hemophilia and sickle cell disease through ex vivo modification of patient-derived hematopoietic stem cells. The mechanism relies on precise double-strand break induction at target loci, followed by homology-directed repair (HDR) pathways. However, off-target effects remain a critical limitation, with whole-genome sequencing studies revealing unintended mutations in 5-15% of edited clones. Epigenetic modifications, including histone acetylation and DNA methylation patterns, further complicate long-term phenotypic stability. Additionally, immunogenicity concerns have emerged regarding the bacterial Cas9 protein itself, necessitating investigation into alternative nucleases such as Cpf1 and base editors. Regulatory frameworks from the FDA and EMA continue to evolve, balancing innovation with safety protocols for clinical translation."
+    },
+    "solution_criteria": [
+      "Extracts both explicit topics (CRISPR-Cas9, gene editing, hemophilia, sickle cell disease) and implicit ones (off-target effects, epigenetics, immunogenicity, regulatory challenges)",
+      "Captures technical jargon and acronyms as topics (HDR, FDA, EMA, Cpf1, DNA methylation)",
+      "Returns results as a valid JSON array of strings with no duplicate entries"
+    ],
+    "task_description": "Extract topics out of a passage of text from a scholarly article into a JSON array of strings",
+    "scenario": "Testing with dense academic text containing implicit and explicit topics, including edge cases like acronyms, jargon, and proper nouns, to ensure the extraction captures both obvious and subtle subject matter"
+  },
+  {
+    "prompt_inputs": {
+      "content": "Recent advances in cryo-electron microscopy (cryo-EM) have revolutionized structural biology by enabling atomic-resolution imaging of macromolecular complexes without crystallization. The technique leverages rapid vitrification of aqueous specimens to preserve native conformational states, followed by computational image processing using Fourier shell correlation for resolution assessment and Bayesian inference methods for three-dimensional reconstruction. Notable applications include elucidating the architecture of the spliceosome's catalytic core, mapping conformational heterogeneity in SARS-CoV-2 spike protein trimers, and resolving the nucleosome positioning dynamics during chromatin remodeling. Integration with complementary techniques such as cross-linking mass spectrometry and molecular dynamics simulations has further enhanced mechanistic understanding of transient protein-protein interactions and allosteric regulation pathways."
+    },
+    "solution_criteria": [
+      "Identifies specialized technical topics (cryo-EM, vitrification, Fourier shell correlation, Bayesian inference) without over-generalizing to broad categories like 'microscopy' or 'biology'",
+      "Includes specific biological applications and molecular targets mentioned (spliceosome, SARS-CoV-2 spike protein, nucleosome, chromatin remodeling)",
+      "Excludes tangential or implied concepts not explicitly stated in the passage",
+      "Returns topics as a clean JSON array of strings"
+    ],
+    "task_description": "Extract topics out of a passage of text from a scholarly article into a JSON array of strings",
+    "scenario": "Testing with a short passage containing highly specialized terminology from a niche subfield to verify the prompt can identify focused, precise topics without over-generalizing or including irrelevant categories"
+  }
+]
