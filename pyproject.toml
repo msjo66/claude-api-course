@@ -6,6 +6,8 @@ readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
     "anthropic>=0.84.0",
+    "ipywidgets>=8.1.8",
     "python-dotenv>=1.2.2",
     "truststore>=0.10.4",
+    "voyageai>=0.3.7",
 ]
